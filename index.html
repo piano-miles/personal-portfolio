@@ -25,11 +25,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta name="theme-color" content="#080E1A" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -62,7 +58,8 @@
                     <div class="hero-actions"><a href="#research" class="btn btn-primary">View research</a><a
                             href="#contact" class="btn btn-secondary">Contact</a></div>
                 </div>
-                <div class="hero-image"><img src="media/profile.jpg" alt="Miles Waugh" /></div>
+                <div class="hero-image"><img src="media/profile.jpg" alt="Miles Waugh" loading="lazy"
+                        decoding="async" /></div>
             </div>
         </section>
         <section class="section" id="research">
@@ -73,8 +70,13 @@
                 <div class="cards cards-vertical"><a href="https://arxiv.org/abs/2602.19484" class="card-link"
                         target="_blank" rel="noopener noreferrer">
                         <article class="card">
-                            <div class="card-image-wrapper"><img src="media/fno_mott_banner.webp"
-                                    alt="Neural operator research on Mott insulator dynamics" /></div>
+                            <div class="card-image-wrapper">
+                                <picture>
+                                    <source media="(max-width: 720px)" srcset="media/fno_mott_banner_mobile.webp" />
+                                    <img src="media/fno_mott_banner.webp"
+                                        alt="Neural operator research on Mott insulator dynamics" />
+                                </picture>
+                            </div>
                             <h3>Toward the Thermodynamic Limit: Neural Operators for Non-equilibrium Dynamics of Mott
                                 Insulators (Caltech, Anandkumar Group)</h3>
                             <p class="meta">2026 · First-author preprint · ICLR AI&amp;PDE Workshop</p>
@@ -109,7 +111,7 @@
                             class="card-link" target="_blank" rel="noopener noreferrer">
                             <article class="card">
                                 <div class="card-image-wrapper"><img src="media/wavefunction_simulator_thumb.webp"
-                                        alt="Wavefunction simulation" /></div>
+                                        alt="Wavefunction simulation" loading="lazy" decoding="async" /></div>
                                 <h4>Wavefunction Simulator</h4>
                                 <p class="meta">JavaScript · Numerical Methods</p>
                                 <p>An interactive 1D solver for the time-dependent Schrödinger equation using
@@ -121,7 +123,7 @@
                             target="_blank" rel="noopener noreferrer">
                             <article class="card">
                                 <div class="card-image-wrapper"><img src="media/car_physics_simulator_thumb.webp"
-                                        alt="Car physics simulator" /></div>
+                                        alt="Car physics simulator" loading="lazy" decoding="async" /></div>
                                 <h4>2D Vehicle Dynamics Simulator</h4>
                                 <p class="meta">JavaScript · Physics Simulation</p>
                                 <p>An interactive 2D sandbox for simulating vehicle motion under realistic force models,
@@ -132,7 +134,7 @@
                             target="_blank" rel="noopener noreferrer">
                             <article class="card">
                                 <div class="card-image-wrapper"><img src="media/baryon_simulator_thumb.webp"
-                                        alt="Baryon simulator" /></div>
+                                        alt="Baryon simulator" loading="lazy" decoding="async" /></div>
                                 <h4>Baryon Simulator</h4>
                                 <p class="meta">JavaScript · Physics Simulation</p>
                                 <p>A classical particle system sandbox, modeling simplified baryon interactions using
@@ -147,8 +149,8 @@
                             href="https://projects.mileswaugh.com/chess-coordinate-trainer/" class="card-link"
                             target="_blank" rel="noopener noreferrer">
                             <article class="card">
-                                <div class="card-image-wrapper"><img src="media/chess_trainer.webp"
-                                        alt="Chess trainer" /></div>
+                                <div class="card-image-wrapper"><img src="media/chess_trainer.webp" alt="Chess trainer"
+                                        loading="lazy" decoding="async" /></div>
                                 <h4>Chess Coordinate Trainer</h4>
                                 <p class="meta">JavaScript</p>
                                 <p>An interactive training tool for rapid chessboard coordinate recognition, featuring
@@ -159,7 +161,7 @@
                             rel="noopener noreferrer">
                             <article class="card">
                                 <div class="card-image-wrapper"><img src="media/text_editor.webp"
-                                        alt="Text editor preview" /></div>
+                                        alt="Text editor preview" loading="lazy" decoding="async" /></div>
                                 <h4>Text Editor</h4>
                                 <p class="meta">JavaScript</p>
                                 <p>A minimal, distraction-free text editor with a clean monospace interface, offering
@@ -170,7 +172,7 @@
                             target="_blank" rel="noopener noreferrer">
                             <article class="card">
                                 <div class="card-image-wrapper"><img src="media/password_generator.webp"
-                                        alt="Password generator" /></div>
+                                        alt="Password generator" loading="lazy" decoding="async" /></div>
                                 <h4>Password Generator</h4>
                                 <p class="meta">JavaScript</p>
                                 <p>A lightweight password generator that produces high-entropy, human-typeable passwords
@@ -188,7 +190,7 @@
                         class="card-link" target="_blank" rel="noopener noreferrer">
                         <article class="card">
                             <div class="card-image-wrapper"><img src="media/infinite_tetration.webp"
-                                    alt="Infinite tetration curve" /></div>
+                                    alt="Infinite tetration curve" loading="lazy" decoding="async" /></div>
                             <h3>Efficiently Computing Infinite Tetration</h3>
                             <p>I analyze the bifurcation structure of infinite tetration (or “power tower”),
                                 characterize its convergent and
@@ -198,7 +200,8 @@
                     </a><a href="https://blog.mileswaugh.com/posts/complex_fractals_desmos/" class="card-link"
                         target="_blank" rel="noopener noreferrer">
                         <article class="card">
-                            <div class="card-image-wrapper"><img src="media/newton_fractal.webp" alt="Newton fractal" />
+                            <div class="card-image-wrapper"><img src="media/newton_fractal.webp" alt="Newton fractal"
+                                    loading="lazy" decoding="async" />
                             </div>
                             <h3>Complex Fractals in Desmos</h3>
                             <p>I introduce Newton's Method, Newton fractals, and the Desmos' "complex mode". </p>
@@ -215,7 +218,7 @@
                         target="_blank" rel="noopener noreferrer">
                         <article class="card feature-card">
                             <div class="card-image-wrapper"><img src="media/spectral_glass_ball.webp"
-                                    alt="Path tracer render" /></div>
+                                    alt="Path tracer render" loading="lazy" decoding="async" /></div>
                             <h3>Spectral Thin-Film Path Tracer</h3>
                             <p>A real-time, interactive Monte Carlo spectral path tracer modeling thin-film
                                 interference on a
@@ -226,7 +229,8 @@
                     </a><a href="https://www.shadertoy.com/view/WftSDX" class="card-link" target="_blank"
                         rel="noopener noreferrer">
                         <article class="card feature-card">
-                            <div class="card-image-wrapper"><img src="media/3d_orbital.webp" alt="Atomic orbitals" />
+                            <div class="card-image-wrapper"><img src="media/3d_orbital.webp" alt="Atomic orbitals"
+                                    loading="lazy" decoding="async" />
                             </div>
                             <h3>Orbital Volumetric Renderer</h3>
                             <p>A real-time volumetric path tracer rendering atomic orbital probability densities as
@@ -237,7 +241,8 @@
                         rel="noopener noreferrer">
                         <article class="card feature-card">
                             <div class="card-image-wrapper"><img src="media/polarized_orbital.webp"
-                                    alt="Hydrogen orbital deformed by an electric field" /></div>
+                                    alt="Hydrogen orbital deformed by an electric field" loading="lazy"
+                                    decoding="async" /></div>
                             <h3>Stark-Shift Orbital Visualizer</h3>
                             <p>An interactive visualization showing a 2D cross-section of the hydrogen 1s orbital
                                 deformed by a uniform external
@@ -249,7 +254,8 @@
                         rel="noopener noreferrer">
                         <article class="card feature-card">
                             <div class="card-image-wrapper"><img src="media/landscape.webp"
-                                    alt="Procedurally rendered island landscape" /></div>
+                                    alt="Procedurally rendered island landscape" loading="lazy" decoding="async" />
+                            </div>
                             <h3>Procedural Island Renderer</h3>
                             <p>A real-time procedural landscape renderer featuring procedurally generated island
                                 terrain, reflective and refractive
@@ -259,7 +265,8 @@
                         rel="noopener noreferrer">
                         <article class="card feature-card">
                             <div class="card-image-wrapper"><img src="media/hydrogen_orbitals_layout_2.webp"
-                                    alt="Grid of hydrogen orbital wavefunction slices" /></div>
+                                    alt="Grid of hydrogen orbital wavefunction slices" loading="lazy"
+                                    decoding="async" /></div>
                             <h3>Hydrogen Orbital Atlas</h3>
                             <p>A real-time visualization of hydrogenic wavefunctions through a grid of 2D
                                 cross-sections, illustrating the radial and
@@ -270,7 +277,7 @@
                         rel="noopener noreferrer">
                         <article class="card feature-card">
                             <div class="card-image-wrapper"><img src="media/shaded_mandelbrot.webp"
-                                    alt="Shaded Mandelbrot set" /></div>
+                                    alt="Shaded Mandelbrot set" loading="lazy" decoding="async" /></div>
                             <h3>Mandelbrot Surface Renderer</h3>
                             <p>A real-time visualization of the Mandelbrot set with interactive lighting control and
                                 surface shading, revealing its

@@ -28,3 +28,7 @@ To add a PDF to the Notes section of the homepage:
 5. Commit the PDF, the new `.webp`, `index.html`, `site-links.json`, and `sitemap.xml` together, then push to deploy.
 
 PDFs in `notes/` already get the `noai` headers from `netlify.toml`.
+
+## Offline Support
+
+`sw.js` is a network-first service worker: online visitors get the live site, and the cache is only used when offline or when the network takes more than 3 seconds to respond (`NETWORK_TIMEOUT`). It precaches the small site shell (the `SHELL` list) on install, and caches images and PDFs as they are viewed. When adding a new CSS, JS, or font file, add its path to `SHELL`. Nothing needs bumping on deploy.

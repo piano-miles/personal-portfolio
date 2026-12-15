@@ -9,3 +9,8 @@ for = "/notes/*"
 [headers.values]
 X-Robots-Tag = "noai, noimageai"
 tdm-reservation = "1"
+
+[[headers]]
+for = "/sw.js"
+[headers.values]
+Cache-Control = "no-cache"
