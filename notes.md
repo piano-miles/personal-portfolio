@@ -31,4 +31,4 @@ PDFs in `notes/` already get the `noai` headers from `netlify.toml`.
 
 ## Offline Support
 
-`sw.js` is a network-first service worker: online visitors get the live site, and the cache is only used when offline or when the network takes more than 3 seconds to respond (`NETWORK_TIMEOUT`). It precaches the small site shell (the `SHELL` list) on install, and caches images and PDFs as they are viewed. When adding a new CSS, JS, or font file, add its path to `SHELL`. Nothing needs bumping on deploy.
+`sw.js` is a network-first service worker: online visitors get the live site, and the cache is only used when offline or when the network takes more than 3 seconds to respond (`NETWORK_TIMEOUT`). On install it fetches the deployed homepage and precaches the small assets it references (CSS, JS, fonts, icons, including Cloudflare's Rocket Loader script), reading the real deployed URLs from the HTML, so the hashed `/static/` filenames from the deploy pipeline need no manual updates. Images and PDFs are cached as they are viewed, and cached `/static/` files the homepage no longer references are pruned automatically. Nothing needs editing or bumping on deploy.
