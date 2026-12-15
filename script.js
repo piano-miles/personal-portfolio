@@ -55,25 +55,5 @@ window.addEventListener("resize", () => {
     if (window.innerWidth > 720) closeMenu();
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    const elements = document.querySelectorAll(".animate");
-
-    const observer = new IntersectionObserver(
-        (entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    obs.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.15 },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-
-    document.body.classList.add("lights-on");
-});
-
 handleHeaderScroll();
 setActiveLink();

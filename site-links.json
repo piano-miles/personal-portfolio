@@ -7,6 +7,18 @@
         "changefreq": "weekly",
         "priority": 1.0
     },
+    {
+        "title": "Efficiently Computing Infinite Tetration (PDF)",
+        "url": "https://www.mileswaugh.com/notes/Waugh_Miles_Efficiently_Computing_Infinite_Tetration.pdf",
+        "domain": "main",
+        "show_in_404": false
+    },
+    {
+        "title": "Conway's Doomsday Algorithm (PDF)",
+        "url": "https://www.mileswaugh.com/notes/doomsday_algorithm.pdf",
+        "domain": "main",
+        "show_in_404": false
+    },
 
     {
         "title": "Blog Home",

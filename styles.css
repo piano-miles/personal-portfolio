@@ -36,14 +36,6 @@ body {
     margin: 0;
     font-family: "Inter", sans-serif;
     line-height: 1.6;
-    background: radial-gradient(circle at top left, rgba(182, 171, 148, .02), transparent 40%), radial-gradient(circle at top right, rgba(19, 50, 100, .02), transparent 40%), linear-gradient(180deg, #000 0, #000 100%);
-    filter: brightness(.5);
-    opacity: 1;
-    transition: filter 500ms ease, background 500ms ease
-}
-
-body.lights-on {
-    filter: brightness(1);
     background: radial-gradient(circle at top left, var(--glow-1), transparent 40%), radial-gradient(circle at top right, var(--glow-2), transparent 40%), linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%)
 }
 
@@ -422,6 +414,33 @@ a {
     background: rgba(255, 255, 255, .06)
 }
 
+.card-stretch .card {
+    position: relative
+}
+
+.card-stretch h3 a {
+    color: inherit;
+    text-decoration: none
+}
+
+.card-stretch h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit
+}
+
+.card-note a {
+    position: relative;
+    z-index: 1;
+    color: var(--primary);
+    transition: color .2s ease
+}
+
+.card-note a:hover, .card-note a:focus-visible {
+    color: #8dbbf2
+}
+
 .link-card-horizontal {
     display: flex;
     flex-direction: row;
@@ -457,29 +476,6 @@ a {
 .link-card:active {
     transform: translateY(-1px) scale(.98);
     transition: .05s ease
-}
-
-.animate {
-    opacity: 1;
-    transform: translateY(20px)
-}
-
-.animate-left {
-    transform: translateX(-40px)
-}
-
-.animate-top {
-    transform: translateY(-40px)
-}
-
-.animate-bottom {
-    transform: translateY(40px)
-}
-
-.animate.show {
-    opacity: 1;
-    transform: translate(0, 0);
-    transition: all 1s cubic-bezier(.16, 1, .3, 1)
 }
 
 a:focus-visible, button:focus-visible {
